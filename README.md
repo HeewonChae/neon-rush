@@ -1,39 +1,47 @@
 # Neon Rush
 
-밤의 도시를 질주하는 작은 3D 레이싱 웹게임입니다. 라이벌 3대와 도시 블록 사이를 3랩 달립니다.
-의존성·빌드 없이 순수 WebGL + JavaScript로 만들었습니다.
+A small 3D street race through a city at night, for the browser. Three laps around a circuit of city blocks against three rivals. Slide through the corners to charge a turbo and fill the boost gauge, tuck in behind a rival for a slipstream, and finish first to raise the rivals' level. Plain WebGL and JavaScript with no dependencies and no build step; playable with a keyboard or by touch.
 
-## 실행
+## How to play
 
-`index.html`을 정적 서버로 열면 됩니다.
+| Keyboard | Touch | What it does |
+|---|---|---|
+| W / ↑ | automatic | Accelerate |
+| S / ↓ | BRAKE | Brake, then reverse |
+| A D / ← → | ◀ ▶ | Steer |
+| Space | DRIFT | Drift while steering |
+| Shift | BOOST | Spend the boost gauge |
+| R | ↺ button | Back to the last checkpoint |
+| P or Esc | ⏸ button | Pause (sound and quit are on the pause screen) |
+| M | speaker button | Sound on or off |
+
+- Every corner of the circuit is a checkpoint, marked by four cyan posts. The arrow at the top of the screen and the minimap point at the next one.
+- Hold drift while steering into a corner. The longer the car slides, the higher the turbo level (cyan, orange, pink sparks at the rear wheels); letting go fires the turbo. Hitting a wall loses the charge.
+- Drifting also fills the boost gauge. Spend it on the straights.
+- Driving close behind a rival gives a slipstream: a higher top speed for as long as you stay tucked in.
+- Finishing 1st raises the rival level (1 to 5): rivals get faster and start to boost. Finishing last lowers it.
+
+The best race time, best lap, rival level and sound setting are kept in the browser's `localStorage`.
+
+## Run it locally
+
+Serve the `game/` folder and open the address in a browser:
 
 ```
-python -m http.server 8000
+cd game
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-그다음 http://localhost:8000 에 접속하세요.
+## Files
 
-## 조작
+| Path | What it is |
+|---|---|
+| `game/` | The game: `index.html` and `game.js` (renderer, physics, rivals, HUD, sound). No build step, no outside requests |
+| `media/` | The cover image (`cover.png`, 1280×720) and a preview video (`neon-rush-gameplay.mp4`) |
+| `RECIPE.md` | How the game was made |
 
-| 키 | 동작 |
-| --- | --- |
-| W / ↑ | 가속 |
-| S / ↓ | 브레이크 · 후진 |
-| A D / ← → | 조향 |
-| Space | 드리프트 |
-| Shift | 부스트 |
-| R | 마지막 체크포인트로 복귀 |
-| P / Esc | 일시정지 |
-| M | 소리 켜기/끄기 |
+## Forkomos
 
-## 규칙과 팁
+This game is made for [Forkomos](http://heeon-macbookair.tail19d071.ts.net:3100/), a place to publish browser games made with AI tools, play them, and fork them. It follows the layout of the [Forkomos starter template](https://github.com/HeewonChae/forkomos-starter), and the [creator docs](http://heeon-macbookair.tail19d071.ts.net:3100/docs) explain how to publish your own.
 
-- 코너마다 체크포인트(청록색 기둥)가 있습니다. 화면 위 화살표와 왼쪽 아래 미니맵이 다음 체크포인트를 가리킵니다.
-- 달리면서 조향 중에 Space를 누르면 드리프트합니다. 미끄러지면서 더 빠른 속도로 코너를 돌 수 있습니다.
-- 드리프트하는 동안 부스트 게이지가 찹니다. Shift로 게이지를 써서 최고 속도를 올리세요.
-- 드리프트를 0.7초 넘게 유지하다 놓으면 미니 터보가 붙습니다.
-- 최고 기록과 베스트 랩은 브라우저에 저장됩니다.
-
-## 라이선스
-
-MIT
+Code and art are released under the MIT license (see `LICENSE`).
